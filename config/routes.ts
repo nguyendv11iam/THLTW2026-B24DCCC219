@@ -1,4 +1,4 @@
-﻿export default [
+export default [
 	{
 		path: '/user',
 		layout: false,
@@ -41,6 +41,12 @@
 		name: 'TodoList',
 		icon: 'OrderedListOutlined',
 		component: './TodoList',
+	},
+	{
+		path: '/quan-ly-san-pham',
+		name: 'ProductManagement',
+		icon: 'ShopOutlined',
+		component: './ProductManagement',
 	},
 
 	// DANH MUC HE THONG
@@ -95,4 +101,5 @@
 	{
 		component: './exception/404',
 	},
+	
 ];
