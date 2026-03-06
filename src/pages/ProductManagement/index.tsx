@@ -27,8 +27,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 const { RangePicker } = DatePicker;
 const { TabPane } = Tabs;
 
-type ProductStatus = 'Con hang' | 'Sap het' | 'Het hang';
-type OrderStatus = 'Cho xu ly' | 'Dang giao' | 'Hoan thanh' | 'Da huy';
+type ProductStatus = 'Còn hàng' | 'Sắp hết' | 'Hết hàng';
+type OrderStatus = 'Chờ xử lý' | 'Đang giao' | 'Hoàn thành' | 'Đã hủy';
 
 type Product = {
 	id: number;
@@ -74,17 +74,17 @@ type CreateOrderFormValues = {
 const PRODUCT_STORAGE_KEY = 'pm_products_v2';
 const ORDER_STORAGE_KEY = 'pm_orders_v2';
 
-const ORDER_STATUS_OPTIONS: OrderStatus[] = ['Cho xu ly', 'Dang giao', 'Hoan thanh', 'Da huy'];
+const ORDER_STATUS_OPTIONS: OrderStatus[] = ['Chờ xử lý', 'Đang giao', 'Hoàn thành', 'Đã hủy'];
 
 const initialProducts: Product[] = [
 	{ id: 1, name: 'Laptop Dell XPS 13', category: 'Laptop', price: 25000000, quantity: 15 },
-	{ id: 2, name: 'iPhone 15 Pro Max', category: 'Dien thoai', price: 30000000, quantity: 8 },
-	{ id: 3, name: 'Samsung Galaxy S24', category: 'Dien thoai', price: 22000000, quantity: 20 },
-	{ id: 4, name: 'iPad Air M2', category: 'May tinh bang', price: 18000000, quantity: 5 },
+	{ id: 2, name: 'iPhone 15 Pro Max', category: 'Điện thoại', price: 30000000, quantity: 8 },
+	{ id: 3, name: 'Samsung Galaxy S24', category: 'Điện thoại', price: 22000000, quantity: 20 },
+	{ id: 4, name: 'iPad Air M2', category: 'Máy tính bảng', price: 18000000, quantity: 5 },
 	{ id: 5, name: 'MacBook Air M3', category: 'Laptop', price: 28000000, quantity: 12 },
-	{ id: 6, name: 'AirPods Pro 2', category: 'Phu kien', price: 6000000, quantity: 0 },
-	{ id: 7, name: 'Samsung Galaxy Tab S9', category: 'May tinh bang', price: 15000000, quantity: 7 },
-	{ id: 8, name: 'Logitech MX Master 3', category: 'Phu kien', price: 2500000, quantity: 25 },
+	{ id: 6, name: 'AirPods Pro 2', category: 'Phụ kiện', price: 6000000, quantity: 0 },
+	{ id: 7, name: 'Samsung Galaxy Tab S9', category: 'Máy tính bảng', price: 15000000, quantity: 7 },
+	{ id: 8, name: 'Logitech MX Master 3', category: 'Phụ kiện', price: 2500000, quantity: 25 },
 ];
 
 const initialOrders: Order[] = [
@@ -95,7 +95,7 @@ const initialOrders: Order[] = [
 		address: '123 Nguyen Hue, Q1, TP.HCM',
 		products: [{ productId: 1, productName: 'Laptop Dell XPS 13', quantity: 1, price: 25000000 }],
 		totalAmount: 25000000,
-		status: 'Cho xu ly',
+		status: 'Chờ xử lý',
 		createdAt: '2024-01-15',
 	},
 ];
@@ -104,25 +104,25 @@ const formatCurrency = (value: number) => `${value.toLocaleString('vi-VN')} VND`
 
 const getProductStatus = (quantity: number): ProductStatus => {
 	if (quantity === 0) {
-		return 'Het hang';
+		return 'Hết hàng';
 	}
 	if (quantity <= 10) {
-		return 'Sap het';
+		return 'Sắp hết';
 	}
-	return 'Con hang';
+	return 'Còn hàng';
 };
 
 const PRODUCT_STATUS_COLOR: Record<ProductStatus, string> = {
-	'Con hang': 'green',
-	'Sap het': 'orange',
-	'Het hang': 'red',
+	'Còn hàng': 'green',
+	'Sắp hết': 'orange',
+	'Hết hàng': 'red',
 };
 
 const ORDER_STATUS_COLOR: Record<OrderStatus, string> = {
-	'Cho xu ly': 'gold',
-	'Dang giao': 'blue',
-	'Hoan thanh': 'green',
-	'Da huy': 'red',
+	'Chờ xử lý': 'gold',
+	'Đang giao': 'blue',
+	'Hoàn thành': 'green',
+	'Đã hủy': 'red',
 };
 
 const getNextOrderId = (orders: Order[]) => {
@@ -189,7 +189,7 @@ const ProductManagement = () => {
 				}
 			}
 		} catch (error) {
-			message.warning('Khong the doc du lieu localStorage, su dung du lieu mac dinh');
+			message.warning('Không thể đọc dữ liệu localStorage, sử dụng dữ liệu mặc định');
 		}
 
 		setIsStorageReady(true);
@@ -285,17 +285,17 @@ const ProductManagement = () => {
 		const inventoryValue = products.reduce((sum, product) => sum + product.price * product.quantity, 0);
 		const totalOrders = orders.length;
 		const revenue = orders.reduce((sum, order) => {
-			if (order.status !== 'Hoan thanh') {
+			if (order.status !== 'Hoàn thành') {
 				return sum;
 			}
 			return sum + order.totalAmount;
 		}, 0);
 
 		const statusCount: Record<OrderStatus, number> = {
-			'Cho xu ly': 0,
-			'Dang giao': 0,
-			'Hoan thanh': 0,
-			'Da huy': 0,
+			'Chờ xử lý': 0,
+			'Đang giao': 0,
+			'Hoàn thành': 0,
+			'Đã hủy': 0,
 		};
 
 		orders.forEach((order) => {
@@ -366,7 +366,7 @@ const ProductManagement = () => {
 				};
 			}),
 		);
-		message.success('Cap nhat san pham thanh cong');
+		message.success('Cập nhật sản phẩm thành công');
 		closeEditProductModal();
 	}, [editingProduct, editProductForm, closeEditProductModal]);
 
@@ -399,15 +399,15 @@ const ProductManagement = () => {
 			const quantity = Number(values.quantities?.[String(productId)] || 0);
 
 			if (!product) {
-				message.error('San pham khong ton tai');
+				message.error('Sản phẩm không tồn tại');
 				return;
 			}
 			if (!Number.isInteger(quantity) || quantity <= 0) {
-				message.error(`So luong dat khong hop le cho ${product.name}`);
+				message.error(`Số lượng đặt không hợp lệ cho ${product.name}`);
 				return;
 			}
 			if (quantity > product.quantity) {
-				message.error(`So luong dat vuot ton kho cua ${product.name}`);
+				message.error(`Số lượng đặt vượt tồn kho của ${product.name}`);
 				return;
 			}
 
@@ -427,13 +427,13 @@ const ProductManagement = () => {
 			address: values.address.trim(),
 			products: orderItems,
 			totalAmount,
-			status: 'Cho xu ly',
+			status: 'Chờ xử lý',
 			createdAt: moment().format('YYYY-MM-DD'),
 		};
 
 		setOrders((prevOrders) => [newOrder, ...prevOrders]);
 		orderForm.resetFields();
-		message.success('Tao don hang thanh cong');
+		message.success('Tạo đơn hàng thành công');
 	}, [orderForm, orders, productLookup]);
 
 	const handleChangeOrderStatus = useCallback(
@@ -443,15 +443,15 @@ const ProductManagement = () => {
 				return;
 			}
 
-			const wasCompleted = targetOrder.status === 'Hoan thanh';
-			const willBeCompleted = nextStatus === 'Hoan thanh';
+			const wasCompleted = targetOrder.status === 'Hoàn thành';
+			const willBeCompleted = nextStatus === 'Hoàn thành';
 			const updatedProducts = products.map((product) => ({ ...product }));
 
 			if (!wasCompleted && willBeCompleted) {
 				for (const item of targetOrder.products) {
 					const foundProduct = updatedProducts.find((product) => product.id === item.productId);
 					if (!foundProduct || foundProduct.quantity < item.quantity) {
-						message.error(`Ton kho khong du de hoan thanh don ${targetOrder.id}`);
+						message.error(`Tồn kho không đủ để hoàn thành đơn ${targetOrder.id}`);
 						return;
 					}
 					foundProduct.quantity -= item.quantity;
@@ -476,7 +476,7 @@ const ProductManagement = () => {
 					return { ...order, status: nextStatus };
 				}),
 			);
-			message.success('Cap nhat trang thai don hang thanh cong');
+			message.success('Cập nhật trạng thái đơn hàng thành công');
 		},
 		[orders, products],
 	);
@@ -492,31 +492,31 @@ const ProductManagement = () => {
 			},
 		},
 		{
-			title: 'Ten san pham',
+			title: 'Tên sản phẩm',
 			dataIndex: 'name',
 			key: 'name',
 			sorter: (a, b) => a.name.localeCompare(b.name),
 		},
 		{
-			title: 'Danh muc',
+			title: 'Danh mục',
 			dataIndex: 'category',
 			key: 'category',
 		},
 		{
-			title: 'Gia',
+			title: 'Giá',
 			dataIndex: 'price',
 			key: 'price',
 			render: (price: number) => formatCurrency(price),
 			sorter: (a, b) => a.price - b.price,
 		},
 		{
-			title: 'So luong ton kho',
+			title: 'Số lượng tồn kho',
 			dataIndex: 'quantity',
 			key: 'quantity',
 			sorter: (a, b) => a.quantity - b.quantity,
 		},
 		{
-			title: 'Trang thai',
+			title: 'Trạng thái',
 			key: 'status',
 			render: (_, record) => {
 				const status = getProductStatus(record.quantity);
@@ -524,11 +524,11 @@ const ProductManagement = () => {
 			},
 		},
 		{
-			title: 'Thao tac',
+			title: 'Thao tác',
 			key: 'action',
 			render: (_, record) => (
 				<Button type='link' onClick={() => openEditProductModal(record)}>
-					Sua
+					Sửa
 				</Button>
 			),
 		},
@@ -536,29 +536,29 @@ const ProductManagement = () => {
 
 	const orderColumns: ColumnsType<Order> = [
 		{
-			title: 'Ma don hang',
+			title: 'Mã đơn hàng',
 			dataIndex: 'id',
 			key: 'id',
 		},
 		{
-			title: 'Ten khach hang',
+			title: 'Tên khách hàng',
 			dataIndex: 'customerName',
 			key: 'customerName',
 		},
 		{
-			title: 'So san pham',
+			title: 'Số sản phẩm',
 			key: 'productCount',
 			render: (_, record) => record.products.reduce((sum, item) => sum + item.quantity, 0),
 		},
 		{
-			title: 'Tong tien',
+			title: 'Tổng tiền',
 			dataIndex: 'totalAmount',
 			key: 'totalAmount',
 			render: (value: number) => formatCurrency(value),
 			sorter: (a, b) => a.totalAmount - b.totalAmount,
 		},
 		{
-			title: 'Trang thai',
+			title: 'Trạng thái',
 			key: 'status',
 			render: (_, record) => (
 				<Space>
@@ -578,18 +578,18 @@ const ProductManagement = () => {
 			),
 		},
 		{
-			title: 'Ngay tao',
+			title: 'Ngày tạo',
 			dataIndex: 'createdAt',
 			key: 'createdAt',
 			render: (value: string) => moment(value).format('DD/MM/YYYY'),
 			sorter: (a, b) => moment(a.createdAt).valueOf() - moment(b.createdAt).valueOf(),
 		},
 		{
-			title: 'Thao tac',
+			title: 'Thao tác',
 			key: 'action',
 			render: (_, record) => (
 				<Button type='link' onClick={() => setOrderDetail(record)}>
-					Xem chi tiet
+					Xem chi tiết
 				</Button>
 			),
 		},
@@ -600,13 +600,13 @@ const ProductManagement = () => {
 			<Row gutter={[16, 16]}>
 				<Col xs={24} sm={12} lg={6}>
 					<Card>
-						<Statistic title='Tong so san pham' value={dashboardStats.totalProducts} />
+						<Statistic title='Tổng số sản phẩm' value={dashboardStats.totalProducts} />
 					</Card>
 				</Col>
 				<Col xs={24} sm={12} lg={6}>
 					<Card>
 						<Statistic
-							title='Tong gia tri ton kho'
+							title='Tổng giá trị tồn kho'
 							value={dashboardStats.inventoryValue}
 							formatter={(value) => formatCurrency(Number(value))}
 						/>
@@ -614,20 +614,20 @@ const ProductManagement = () => {
 				</Col>
 				<Col xs={24} sm={12} lg={6}>
 					<Card>
-						<Statistic title='Tong so don hang' value={dashboardStats.totalOrders} />
+						<Statistic title='Tổng số đơn hàng' value={dashboardStats.totalOrders} />
 					</Card>
 				</Col>
 				<Col xs={24} sm={12} lg={6}>
 					<Card>
 						<Statistic
-							title='Doanh thu (Hoan thanh)'
+							title='Doanh thu (Hoàn thành)'
 							value={dashboardStats.revenue}
 							formatter={(value) => formatCurrency(Number(value))}
 						/>
 					</Card>
 				</Col>
 				<Col span={24}>
-					<Card title='Thong ke don hang theo trang thai'>
+					<Card title='Thống kê đơn hàng theo trạng thái'>
 						<Space direction='vertical' style={{ width: '100%' }}>
 							{ORDER_STATUS_OPTIONS.map((status) => {
 								const count = dashboardStats.statusCount[status];
@@ -639,7 +639,7 @@ const ProductManagement = () => {
 									<div key={status}>
 										<Space style={{ width: '100%', justifyContent: 'space-between' }}>
 											<Badge color={ORDER_STATUS_COLOR[status]} text={status} />
-											<span>{count} don</span>
+											<span>{count} đơn</span>
 										</Space>
 										<Progress
 											percent={Number(percent.toFixed(2))}
@@ -656,12 +656,12 @@ const ProductManagement = () => {
 
 			<Card>
 				<Tabs activeKey={activeTab} onChange={setActiveTab}>
-					<TabPane tab='Quan ly San pham' key='products'>
+					<TabPane tab='Quản lý Sản phẩm' key='products'>
 						<Space direction='vertical' size={16} style={{ width: '100%' }}>
 							<Space wrap>
 								<Input.Search
 									allowClear
-									placeholder='Tim theo ten san pham'
+									placeholder='Tìm theo tên sản phẩm'
 									value={productKeyword}
 									onChange={(event) => setProductKeyword(event.target.value)}
 									style={{ width: 240 }}
@@ -671,7 +671,7 @@ const ProductManagement = () => {
 									style={{ width: 180 }}
 									onChange={(value) => setProductCategoryFilter(value)}
 								>
-									<Select.Option value='all'>Tat ca danh muc</Select.Option>
+									<Select.Option value='all'>Tất cả danh mục</Select.Option>
 									{categories.map((category) => (
 										<Select.Option key={category} value={category}>
 											{category}
@@ -683,24 +683,24 @@ const ProductManagement = () => {
 									style={{ width: 160 }}
 									onChange={(value) => setProductStatusFilter(value)}
 								>
-									<Select.Option value='all'>Tat ca trang thai</Select.Option>
-									<Select.Option value='Con hang'>Con hang</Select.Option>
-									<Select.Option value='Sap het'>Sap het</Select.Option>
-									<Select.Option value='Het hang'>Het hang</Select.Option>
+									<Select.Option value='all'>Tất cả trạng thái</Select.Option>
+									<Select.Option value='Còn hàng'>Còn hàng</Select.Option>
+									<Select.Option value='Sắp hết'>Sắp hết</Select.Option>
+									<Select.Option value='Hết hàng'>Hết hàng</Select.Option>
 								</Select>
 								<InputNumber
-									placeholder='Gia tu'
+									placeholder='Giá từ'
 									value={productMinPrice}
 									min={0}
 									onChange={(value) => setProductMinPrice(value ?? undefined)}
 								/>
 								<InputNumber
-									placeholder='Gia den'
+									placeholder='Giá đến'
 									value={productMaxPrice}
 									min={0}
 									onChange={(value) => setProductMaxPrice(value ?? undefined)}
 								/>
-								<Button onClick={resetProductFilters}>Dat lai bo loc</Button>
+								<Button onClick={resetProductFilters}>Đặt lại bộ lọc</Button>
 							</Space>
 
 							<Table<Product>
@@ -718,62 +718,62 @@ const ProductManagement = () => {
 						</Space>
 					</TabPane>
 
-					<TabPane tab='Quan ly Don hang' key='orders'>
+					<TabPane tab='Quản lý Đơn hàng' key='orders'>
 						<Row gutter={[16, 16]}>
 							<Col xs={24} lg={10}>
-								<Card title='Tao don hang moi'>
+								<Card title='Tạo đơn hàng mới'>
 									<Form<CreateOrderFormValues> form={orderForm} layout='vertical' preserve={false}>
 										<Form.Item
-											label='Ten khach hang'
+											label='Tên khách hàng'
 											name='customerName'
 											rules={[
-												{ required: true, message: 'Vui long nhap ten khach hang' },
-												{ whitespace: true, message: 'Ten khach hang khong duoc de trong' },
+												{ required: true, message: 'Vui lòng nhập tên khách hàng' },
+												{ whitespace: true, message: 'Tên khách hàng không được để trống' },
 											]}
 										>
-											<Input placeholder='Nhap ten khach hang' />
+											<Input placeholder='Nhập tên khách hàng' />
 										</Form.Item>
 
 										<Form.Item
-											label='So dien thoai'
+											label='Số điện thoại'
 											name='phone'
 											rules={[
-												{ required: true, message: 'Vui long nhap so dien thoai' },
+												{ required: true, message: 'Vui lòng nhập số điện thoại' },
 												{
 													pattern: /^\d{10,11}$/,
-													message: 'So dien thoai phai gom 10-11 chu so',
+													message: 'Số điện thoại phải gồm 10-11 chữ số',
 												},
 											]}
 										>
-											<Input placeholder='Nhap so dien thoai' />
+											<Input placeholder='Nhập số điện thoại' />
 										</Form.Item>
 
 										<Form.Item
-											label='Dia chi'
+											label='Địa chỉ'
 											name='address'
 											rules={[
-												{ required: true, message: 'Vui long nhap dia chi' },
-												{ whitespace: true, message: 'Dia chi khong duoc de trong' },
+												{ required: true, message: 'Vui lòng nhập địa chỉ' },
+												{ whitespace: true, message: 'Địa chỉ không được để trống' },
 											]}
 										>
-											<Input.TextArea rows={2} placeholder='Nhap dia chi giao hang' />
+											<Input.TextArea rows={2} placeholder='Nhập địa chỉ giao hàng' />
 										</Form.Item>
 
 										<Form.Item
-											label='Chon san pham'
+											label='Chọn sản phẩm'
 											name='selectedProductIds'
-											rules={[{ required: true, message: 'Vui long chon it nhat 1 san pham' }]}
+											rules={[{ required: true, message: 'Vui lòng chọn ít nhất 1 sản phẩm' }]}
 										>
 											<Select<number>
 												mode='multiple'
-												placeholder='Chon nhieu san pham'
+												placeholder='Chọn nhiều sản phẩm'
 												onChange={(value) => handleSelectedProductsChange(Array.isArray(value) ? (value as number[]) : [])}
 											>
 												{products
 													.filter((product) => product.quantity > 0)
 													.map((product) => (
 														<Select.Option key={product.id} value={product.id}>
-															{product.name} ({product.quantity} ton)
+															{product.name} ({product.quantity} tồn)
 														</Select.Option>
 													))}
 											</Select>
@@ -788,18 +788,18 @@ const ProductManagement = () => {
 											return (
 												<Form.Item
 													key={productId}
-													label={`So luong dat - ${foundProduct.name}`}
+													label={`Số lượng đặt - ${foundProduct.name}`}
 													name={['quantities', String(productId)]}
 													rules={[
-														{ required: true, message: 'Vui long nhap so luong' },
+														{ required: true, message: 'Vui lòng nhập số lượng' },
 														{
 															validator: (_, value) => {
 																const quantity = Number(value);
 																if (!Number.isInteger(quantity) || quantity <= 0) {
-																	return Promise.reject(new Error('So luong phai la so nguyen duong'));
+																	return Promise.reject(new Error('Số lượng phải là số nguyên dương'));
 																}
 																if (quantity > foundProduct.quantity) {
-																	return Promise.reject(new Error(`Khong du ton kho (toi da ${foundProduct.quantity})`));
+																	return Promise.reject(new Error(`Không đủ tồn kho (tối đa ${foundProduct.quantity})`));
 																}
 																return Promise.resolve();
 															},
@@ -813,7 +813,7 @@ const ProductManagement = () => {
 
 										<Form.Item>
 											<Button type='primary' onClick={handleCreateOrder}>
-												Tao don hang
+												Tạo đơn hàng
 											</Button>
 										</Form.Item>
 									</Form>
@@ -821,9 +821,9 @@ const ProductManagement = () => {
 							</Col>
 
 							<Col xs={24} lg={14}>
-								<Card title='Thong tin don hang dang tao'>
+								<Card title='Thông tin đơn hàng đang tạo'>
 									<Space direction='vertical' style={{ width: '100%' }}>
-										{selectedOrderProducts.length === 0 && <div>Chua chon san pham</div>}
+										{selectedOrderProducts.length === 0 && <div>Chưa chọn sản phẩm</div>}
 										{selectedOrderProducts.map((item) => (
 											<Space key={item.productId} style={{ width: '100%', justifyContent: 'space-between' }}>
 												<span>
@@ -834,7 +834,7 @@ const ProductManagement = () => {
 										))}
 										<Divider style={{ margin: '8px 0' }} />
 										<Statistic
-											title='Tong tien tam tinh'
+											title='Tổng tiền tạm tính'
 											value={orderPreviewTotal}
 											formatter={(value) => formatCurrency(Number(value))}
 										/>
@@ -843,11 +843,11 @@ const ProductManagement = () => {
 							</Col>
 						</Row>
 
-						<Card style={{ marginTop: 16 }} title='Danh sach don hang'>
+						<Card style={{ marginTop: 16 }} title='Danh sách đơn hàng'>
 							<Space wrap style={{ marginBottom: 16 }}>
 								<Input.Search
 									allowClear
-									placeholder='Tim theo ma don hang/ten khach hang'
+									placeholder='Tìm theo mã đơn hàng/tên khách hàng'
 									value={orderKeyword}
 									onChange={(event) => setOrderKeyword(event.target.value)}
 									style={{ width: 280 }}
@@ -857,7 +857,7 @@ const ProductManagement = () => {
 									style={{ width: 180 }}
 									onChange={(value) => setOrderStatusFilter(value)}
 								>
-									<Select.Option value='all'>Tat ca trang thai</Select.Option>
+									<Select.Option value='all'>Tất cả trạng thái</Select.Option>
 									{ORDER_STATUS_OPTIONS.map((status) => (
 										<Select.Option key={status} value={status}>
 											{status}
@@ -874,7 +874,7 @@ const ProductManagement = () => {
 										setOrderDateRange(null);
 									}}
 								/>
-								<Button onClick={resetOrderFilters}>Dat lai bo loc</Button>
+								<Button onClick={resetOrderFilters}>Đặt lại bộ lọc</Button>
 							</Space>
 
 							<Table<Order>
@@ -889,32 +889,32 @@ const ProductManagement = () => {
 			</Card>
 
 			<Modal
-				title='Cap nhat san pham'
+				title='Cập nhật sản phẩm'
 				visible={isEditProductModalVisible}
 				onCancel={closeEditProductModal}
 				onOk={handleUpdateProduct}
-				okText='Luu'
-				cancelText='Huy'
+				okText='Lưu'
+				cancelText='Hủy'
 				destroyOnClose
 			>
 				<Form<ProductFormValues> form={editProductForm} layout='vertical' preserve={false}>
 					<Form.Item
 						name='name'
-						label='Ten san pham'
+						label='Tên sản phẩm'
 						rules={[
-							{ required: true, message: 'Vui long nhap ten san pham' },
-							{ whitespace: true, message: 'Ten san pham khong duoc de trong' },
+							{ required: true, message: 'Vui lòng nhập tên sản phẩm' },
+							{ whitespace: true, message: 'Tên sản phẩm không được để trống' },
 						]}
 					>
-						<Input placeholder='Nhap ten san pham' />
+						<Input placeholder='Nhập tên sản phẩm' />
 					</Form.Item>
 
 					<Form.Item
 						name='category'
-						label='Danh muc'
-						rules={[{ required: true, message: 'Vui long chon danh muc' }]}
+						label='Danh mục'
+						rules={[{ required: true, message: 'Vui lòng chọn danh mục' }]}
 					>
-						<Select placeholder='Chon danh muc'>
+						<Select placeholder='Chọn danh mục'>
 							{categories.map((category) => (
 								<Select.Option key={category} value={category}>
 									{category}
@@ -925,14 +925,14 @@ const ProductManagement = () => {
 
 					<Form.Item
 						name='price'
-						label='Gia'
+						label='Giá'
 						rules={[
-							{ required: true, message: 'Vui long nhap gia' },
+							{ required: true, message: 'Vui lòng nhập giá' },
 							{
 								validator: (_, value) => {
 									const parsedValue = Number(value);
 									if (!Number.isFinite(parsedValue) || parsedValue <= 0) {
-										return Promise.reject(new Error('Gia phai la so duong'));
+										return Promise.reject(new Error('Giá phải là số dương'));
 									}
 									return Promise.resolve();
 								},
@@ -944,14 +944,14 @@ const ProductManagement = () => {
 
 					<Form.Item
 						name='quantity'
-						label='So luong ton kho'
+						label='Số lượng tồn kho'
 						rules={[
-							{ required: true, message: 'Vui long nhap so luong ton kho' },
+							{ required: true, message: 'Vui lòng nhập số lượng tồn kho' },
 							{
 								validator: (_, value) => {
 									const parsedValue = Number(value);
 									if (!Number.isInteger(parsedValue) || parsedValue < 0) {
-										return Promise.reject(new Error('So luong phai la so nguyen >= 0'));
+										return Promise.reject(new Error('Số lượng phải là số nguyên >= 0'));
 									}
 									return Promise.resolve();
 								},
@@ -964,12 +964,12 @@ const ProductManagement = () => {
 			</Modal>
 
 			<Modal
-				title={`Chi tiet don hang ${orderDetail?.id || ''}`}
+				title={`Chi tiết đơn hàng ${orderDetail?.id || ''}`}
 				visible={Boolean(orderDetail)}
 				onCancel={() => setOrderDetail(null)}
 				footer={[
 					<Button key='close' onClick={() => setOrderDetail(null)}>
-						Dong
+						Đóng
 					</Button>,
 				]}
 				width={780}
@@ -978,20 +978,20 @@ const ProductManagement = () => {
 					<Space direction='vertical' style={{ width: '100%' }} size={12}>
 						<Row gutter={[16, 8]}>
 							<Col span={12}>
-								<b>Khach hang:</b> {orderDetail.customerName}
+								<b>Khách hàng:</b> {orderDetail.customerName}
 							</Col>
 							<Col span={12}>
-								<b>So dien thoai:</b> {orderDetail.phone}
+								<b>Số điện thoại:</b> {orderDetail.phone}
 							</Col>
 							<Col span={12}>
-								<b>Ngay tao:</b> {moment(orderDetail.createdAt).format('DD/MM/YYYY')}
+								<b>Ngày tạo:</b> {moment(orderDetail.createdAt).format('DD/MM/YYYY')}
 							</Col>
 							<Col span={12}>
-								<b>Trang thai:</b>{' '}
+								<b>Trạng thái:</b>{' '}
 								<Tag color={ORDER_STATUS_COLOR[orderDetail.status]}>{orderDetail.status}</Tag>
 							</Col>
 							<Col span={24}>
-								<b>Dia chi:</b> {orderDetail.address}
+								<b>Địa chỉ:</b> {orderDetail.address}
 							</Col>
 						</Row>
 
@@ -1001,23 +1001,23 @@ const ProductManagement = () => {
 							dataSource={orderDetail.products}
 							columns={[
 								{
-									title: 'San pham',
+									title: 'Sản phẩm',
 									dataIndex: 'productName',
 									key: 'productName',
 								},
 								{
-									title: 'So luong',
+									title: 'Số lượng',
 									dataIndex: 'quantity',
 									key: 'quantity',
 								},
 								{
-									title: 'Don gia',
+									title: 'Đơn giá',
 									dataIndex: 'price',
 									key: 'price',
 									render: (value: number) => formatCurrency(value),
 								},
 								{
-									title: 'Thanh tien',
+									title: 'Thành tiền',
 									key: 'amount',
 									render: (_, item) => formatCurrency(item.price * item.quantity),
 								},
@@ -1025,7 +1025,7 @@ const ProductManagement = () => {
 						/>
 
 						<Statistic
-							title='Tong tien don hang'
+							title='Tổng tiền đơn hàng'
 							value={orderDetail.totalAmount}
 							formatter={(value) => formatCurrency(Number(value))}
 						/>

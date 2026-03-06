@@ -3,10 +3,12 @@ export default {
 	'menu.account': 'Tài khoản',
 	'menu.account.center': 'Cá nhân',
 	'menu.Dashboard': 'Trang chủ',
-	'menu.About': `Giới thiệu ${APP_CONFIG_TIEN_TO_TRUONG.toLowerCase()}`,
+	'menu.About': 'Giới thiệu',
 	'menu.News': 'Tin tức',
-
 	'menu.DanhMuc': 'Danh mục',
 	'menu.DanhMuc.ChucVu': 'Chức vụ',
-	'menu.ProductManagement': 'Quan ly don hang va san pham',
+	'menu.ProductManagement': 'Quản lý đơn hàng và sản phẩm',
+	'menu.GuessNumberGame': 'Bài 1 - Trò chơi đoán số',
+	'menu.StudyTracker': 'Bài 2 - Theo dõi học tập',
+	'menu.RandomNumber': 'Random Number',
 };

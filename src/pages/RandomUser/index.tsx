@@ -1,156 +1,161 @@
-import type { IColumn } from '@/components/Table/typing';
-import { Button, Form, Input, Modal, Select, Table } from 'antd';
-import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
-import queryString from 'query-string';
-import axios from 'axios';
+import { Button, Card, Form, InputNumber, Space, Table, Tag, message } from 'antd';
+import type { ColumnsType } from 'antd/es/table';
+import { useMemo, useState } from 'react';
 
-const RandomUser = () => {
-	const { data, getDataUser } = useModel('randomuser');
-	const [visible, setVisible] = useState<boolean>(false);
-	const [isEdit, setIsEdit] = useState<boolean>(false);
-	const [row, setRow] = useState<RandomUser.Record>();
-	const [data2, setData2] = useState([]);
-	const [pageSize, setPageSize] = useState(10);
-	const [current, setCurrent] = useState(1);
-	const [total, setTotal] = useState(0);
+type RandomNumberRecord = {
+	id: number;
+	value: number;
+	createdAt: string;
+};
 
-	const getData = async () => {
-		const res = await axios.get(`https://pokeapi.co/api/v2/pokemon?limit=${pageSize}&offset=${current}`);
-		setData2(res?.data?.results ?? []);
-		setTotal(res?.data?.count ?? 0);
-	};
+type GenerateFormValues = {
+	min: number;
+	max: number;
+	count: number;
+};
 
-	useEffect(() => {
-		getDataUser();
-		getData();
-	}, [pageSize, current]);
+const RandomNumberPage = () => {
+	const [records, setRecords] = useState<RandomNumberRecord[]>([]);
+	const [form] = Form.useForm<GenerateFormValues>();
 
-	// Lấy URL hiện tại
-	const urlParams = new URLSearchParams(window.location.search);
-	// Lấy giá trị tham số 'param1'
-	const color1 = urlParams.get('color1');
-	console.log('Giá trị color1:', color1);
-	const color2 = urlParams.get('color2');
-	console.log('Giá trị color2:', color2);
-
-	const parsed = queryString.parse(location.search);
-	console.log(parsed);
-
-	const columns: IColumn<RandomUser.Record>[] = [
+	const columns: ColumnsType<RandomNumberRecord> = [
 		{
-			title: 'Address',
-			dataIndex: 'name',
-			key: 'name',
-			width: 200,
+			title: 'STT',
+			width: 80,
+			render: (_, __, index) => index + 1,
 		},
 		{
-			title: 'Balance',
-			dataIndex: 'url',
-			key: 'age',
-			width: 100,
+			title: 'Giá trị',
+			dataIndex: 'value',
+			key: 'value',
+			render: (value: number) => <Tag color='blue'>{value}</Tag>,
 		},
 		{
-			title: 'Sửa/xóa',
-			width: 200,
-			align: 'center',
-			render: (record) => {
-				return (
-					<div>
-						<Button
-							onClick={() => {
-								setVisible(true);
-								setRow(record);
-								setIsEdit(true);
-							}}
-						>
-							Sửa
-						</Button>
-						<Button
-							style={{ marginLeft: 10 }}
-							onClick={() => {
-								const dataLocal: any = JSON.parse(localStorage.getItem('data') as any);
-								const newData = dataLocal.filter((item: any) => item.address !== record.address);
-								localStorage.setItem('data', JSON.stringify(newData));
-								getDataUser();
-							}}
-							type='primary'
-						>
-							Xóa
-						</Button>
-					</div>
-				);
-			},
+			title: 'Thời gian tạo',
+			dataIndex: 'createdAt',
+			key: 'createdAt',
 		},
 	];
 
+	const summary = useMemo(() => {
+		if (!records.length) {
+			return {
+				total: 0,
+				min: 0,
+				max: 0,
+				average: 0,
+			};
+		}
+
+		const values = records.map((item) => item.value);
+		const total = values.length;
+		const min = Math.min(...values);
+		const max = Math.max(...values);
+		const average = values.reduce((sum, item) => sum + item, 0) / total;
+
+		return {
+			total,
+			min,
+			max,
+			average,
+		};
+	}, [records]);
+
+	const handleGenerate = async () => {
+		const values = await form.validateFields();
+		const min = Number(values.min);
+		const max = Number(values.max);
+		const count = Number(values.count);
+
+		if (min >= max) {
+			message.warning('Giá trị nhỏ nhất phải bé hơn giá trị lớn nhất');
+			return;
+		}
+
+		const createdAt = new Date().toLocaleString('vi-VN');
+		const nextRecords: RandomNumberRecord[] = Array.from({ length: count }).map((_, index) => ({
+			id: Date.now() + index,
+			value: Math.floor(Math.random() * (max - min + 1)) + min,
+			createdAt,
+		}));
+
+		setRecords(nextRecords);
+		message.success('Đã tạo danh sách số ngẫu nhiên');
+	};
+
+	const handleReset = () => {
+		setRecords([]);
+		form.resetFields();
+		message.info('Đã xóa dữ liệu');
+	};
+
 	return (
-		<div>
-			<Button
-				type='primary'
-				onClick={() => {
-					setVisible(true);
-					setIsEdit(false);
-				}}
-			>
-				Add User
-			</Button>
-			<Table
-				onChange={(pagination) => {
-					setPageSize(pagination.pageSize);
-					setCurrent(pagination.current);
-				}}
-				pagination={{ total, pageSize, current }}
-				dataSource={data2}
-				columns={columns}
-			/>
-			<Modal
-				destroyOnClose
-				footer={false}
-				title={isEdit ? 'Edit User' : 'Add User'}
-				visible={visible}
-				onOk={() => {}}
-				onCancel={() => {
-					setVisible(false);
-				}}
-			>
-				<Form
-					onFinish={(values) => {
-						const index = data.findIndex((item: any) => item.address === row?.address);
-						const dataTemp: RandomUser.Record[] = [...data];
-						dataTemp.splice(index, 1, values);
-						const dataLocal = isEdit ? dataTemp : [values, ...data];
-						localStorage.setItem('data', JSON.stringify(dataLocal));
-						setVisible(false);
-						getDataUser();
-					}}
+		<Card title='Random Number' bordered>
+			<Space direction='vertical' size={16} style={{ width: '100%' }}>
+				<Form<GenerateFormValues>
+					form={form}
+					layout='inline'
+					initialValues={{ min: 1, max: 100, count: 10 }}
 				>
 					<Form.Item
-						initialValue={row?.address}
-						label='address'
-						name='address'
-						rules={[{ required: true, message: 'Please input your address!' }]}
+						label='Từ'
+						name='min'
+						rules={[{ required: true, message: 'Nhập giá trị nhỏ nhất' }]}
 					>
-						<Input />
+						<InputNumber precision={0} />
 					</Form.Item>
 					<Form.Item
-						initialValue={row?.balance}
-						label='balance'
-						name='balance'
-						rules={[{ required: true, message: 'Please input your balance!' }]}
+						label='Đến'
+						name='max'
+						rules={[{ required: true, message: 'Nhập giá trị lớn nhất' }]}
 					>
-						<Input />
+						<InputNumber precision={0} />
 					</Form.Item>
-					<div className='form-footer'>
-						<Button htmlType='submit' type='primary'>
-							{isEdit ? 'Chỉnh sửa' : 'Thêm mới'}
-						</Button>
-						<Button onClick={() => setVisible(false)}>Hủy</Button>
-					</div>
+					<Form.Item
+						label='Số lượng'
+						name='count'
+						rules={[
+							{ required: true, message: 'Nhập số lượng cần tạo' },
+							{
+								validator: (_, value) => {
+									const parsed = Number(value);
+									if (!Number.isInteger(parsed) || parsed <= 0 || parsed > 100) {
+										return Promise.reject(new Error('Số lượng phải là số nguyên từ 1 đến 100'));
+									}
+									return Promise.resolve();
+								},
+							},
+						]}
+					>
+						<InputNumber precision={0} />
+					</Form.Item>
+					<Form.Item>
+						<Space>
+							<Button type='primary' onClick={handleGenerate}>
+								Tạo số ngẫu nhiên
+							</Button>
+							<Button onClick={handleReset}>Xóa dữ liệu</Button>
+						</Space>
+					</Form.Item>
 				</Form>
-			</Modal>
-		</div>
+
+				<Space>
+					<Tag color='blue'>Tổng: {summary.total}</Tag>
+					<Tag color='cyan'>Nhỏ nhất: {summary.min}</Tag>
+					<Tag color='purple'>Lớn nhất: {summary.max}</Tag>
+					<Tag color='geekblue'>Trung bình: {summary.average.toFixed(2)}</Tag>
+				</Space>
+
+				<Table<RandomNumberRecord>
+					rowKey='id'
+					dataSource={records}
+					columns={columns}
+					pagination={{ pageSize: 10, showSizeChanger: false }}
+					locale={{ emptyText: 'Chưa có dữ liệu, hãy tạo số ngẫu nhiên' }}
+				/>
+			</Space>
+		</Card>
 	);
 };
 
-export default RandomUser;
+export default RandomNumberPage;
