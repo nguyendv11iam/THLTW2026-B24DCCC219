@@ -14,7 +14,7 @@ export const useAuthActions = () => {
 			OneSignal.setSubscription(false);
 		}
 
-		auth
+ 		auth
 			.signoutRedirect({
 				post_logout_redirect_uri: window.location.origin + '/user/login',
 				id_token_hint: auth.user?.id_token,

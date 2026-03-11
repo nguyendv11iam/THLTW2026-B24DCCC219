@@ -1,4 +1,4 @@
-export default [
+﻿export default [
 	{
 		path: '/user',
 		layout: false,
@@ -31,10 +31,16 @@ export default [
 		hideInMenu: true,
 	},
 	{
-		path: '/random-number',
-		name: 'RandomNumber',
-		component: './RandomUser',
-		icon: 'ArrowsAltOutlined',
+		path: '/oan-tu-ti',
+		name: 'RockPaperScissors',
+		icon: 'FireOutlined',
+		component: './RockPaperScissors',
+	},
+	{
+		path: '/ngan-hang-cau-hoi',
+		name: 'QuestionBank',
+		icon: 'DatabaseOutlined',
+		component: './QuestionBank',
 	},
 	{
 		path: '/todo-list',
@@ -47,18 +53,6 @@ export default [
 		name: 'ProductManagement',
 		icon: 'ShopOutlined',
 		component: './ProductManagement',
-	},
-	{
-		path: '/tro-choi-doan-so',
-		name: 'GuessNumberGame',
-		icon: 'TrophyOutlined',
-		component: './GuessNumberGame',
-	},
-	{
-		path: '/theo-doi-hoc-tap',
-		name: 'StudyTracker',
-		icon: 'BookOutlined',
-		component: './StudyTracker',
 	},
 
 	// DANH MUC HE THONG
@@ -113,5 +107,4 @@ export default [
 	{
 		component: './exception/404',
 	},
-	
 ];

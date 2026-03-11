@@ -8,7 +8,6 @@ export default {
   'menu.DanhMuc.ChucVu': 'Position',
   'menu.DanhMuc.LoaiPhongBan': 'Department Type',
   'menu.ProductManagement': 'Orders and Products',
-  'menu.GuessNumberGame': 'Exercise 1 - Guess Number',
-  'menu.StudyTracker': 'Exercise 2 - Study Tracker',
-  'menu.RandomNumber': 'Random Number',
+  'menu.RockPaperScissors': 'Exercise 1 - Rock Paper Scissors',
+  'menu.QuestionBank': 'Exercise 2 - Question Bank',
 };
