@@ -31,16 +31,10 @@
 		hideInMenu: true,
 	},
 	{
-		path: '/oan-tu-ti',
-		name: 'RockPaperScissors',
-		icon: 'FireOutlined',
-		component: './RockPaperScissors',
-	},
-	{
-		path: '/ngan-hang-cau-hoi',
-		name: 'QuestionBank',
-		icon: 'DatabaseOutlined',
-		component: './QuestionBank',
+		path: '/dat-lich-hen',
+		name: 'AppointmentBooking',
+		component: './AppointmentBooking',
+		icon: 'CalendarOutlined',
 	},
 	{
 		path: '/todo-list',

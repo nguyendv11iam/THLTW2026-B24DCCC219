@@ -1,4 +1,4 @@
-import { Button, Col, Modal, Row } from 'antd';
+﻿import { Button, Col, Modal, Row } from 'antd';
 import { useModel } from 'umi';
 import TodoItem from './TodoItem';
 import FormTodoList from './Form';
@@ -29,7 +29,7 @@ const TodoList: React.FC = () => {
 				{data?.map((item, index) => {
 					return (
 						<Col md={8} xxl={6} key={index}>
-							<TodoItem record={item} index={index} />
+							<TodoItem record={item} />
 						</Col>
 					);
 				})}
@@ -41,3 +41,4 @@ const TodoList: React.FC = () => {
 	);
 };
 export default TodoList;
+

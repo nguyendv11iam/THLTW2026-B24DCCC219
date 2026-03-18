@@ -1,4 +1,4 @@
-import { createSetting, getByKey, getSettingByKey, putSetting, updateSetting } from '@/services/base/api';
+﻿import { createSetting, getByKey, getSettingByKey, putSetting, updateSetting } from '@/services/base/api';
 import type { ESettingKey } from '@/services/base/constant';
 import type { ISetting } from '@/services/base/typing';
 import { message } from 'antd';
@@ -37,7 +37,7 @@ export default () => {
 			const res = await putSetting(data, ip);
 			const temp = Object.assign(settings, { [data.key]: data.value });
 			setSettings(temp);
-			message.success('Cập nhật thành công');
+			message.success('Cáº­p nháº­t thÃ nh cÃ´ng');
 
 			return res.data?.data;
 		} catch (error) {
@@ -79,7 +79,8 @@ export default () => {
 				set[payload.key] = { ...set[payload.key], ...payload.value };
 				return set;
 			});
-			if (!payload?.noNotif) message.success('Lưu thành công');
+			if (!payload?.noNotif) message.success('LÆ°u thÃ nh cÃ´ng');
+			return true;
 		} catch (err) {
 			return Promise.reject(err);
 		} finally {
@@ -100,3 +101,8 @@ export default () => {
 		updateSettingBaseModel,
 	};
 };
+
+
+
+
+

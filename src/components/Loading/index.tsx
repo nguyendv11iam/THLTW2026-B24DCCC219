@@ -1,4 +1,4 @@
-import { DeleteOutlined, HomeOutlined } from '@ant-design/icons';
+﻿import { DeleteOutlined } from '@ant-design/icons';
 import { Button, Spin } from 'antd';
 import './style.less';
 
@@ -14,16 +14,16 @@ const LoadingPage = () => {
 		<div className='loading-content'>
 			<Spin spinning size='large' />
 
-			<h2>Vui lòng đợi trong giây lát</h2>
-			<h3>Đang chuyển hướng tới trang đích...</h3>
+			<h2>Vui lÃ²ng Ä‘á»£i trong giÃ¢y lÃ¡t</h2>
+			<h3>Äang chuyá»ƒn hÆ°á»›ng tá»›i trang Ä‘Ã­ch...</h3>
 
-			<span className='loading-description'>Nếu phải chờ đợi quá lâu, bạn có thể</span>
+			<span className='loading-description'>Náº¿u pháº£i chá» Ä‘á»£i quÃ¡ lÃ¢u, báº¡n cÃ³ thá»ƒ</span>
 			<div className='loading-actions'>
 				{/* <Button icon={<HomeOutlined />} type='primary' onClick={() => (window.location.href = '/')}>
-					Về trang chủ
+					Vá» trang chá»§
 				</Button> */}
 				<Button type='link' danger icon={<DeleteOutlined />} onClick={onClearCache}>
-					Xóa bộ nhớ đệm
+					XÃ³a bá»™ nhá»› Ä‘á»‡m
 				</Button>
 			</div>
 		</div>
@@ -31,3 +31,4 @@ const LoadingPage = () => {
 };
 
 export default LoadingPage;
+

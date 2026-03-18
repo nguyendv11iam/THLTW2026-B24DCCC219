@@ -1,4 +1,4 @@
-import { initOneSignal } from '@/services/base/api';
+﻿import { initOneSignal } from '@/services/base/api';
 import { AppModules } from '@/services/base/constant';
 import { currentRole, oneSignalClient, oneSignalRole } from '@/utils/ip';
 import { useEffect, useState } from 'react';
@@ -47,13 +47,13 @@ const OneSignalBounder = (props: { children: React.ReactNode }) => {
 			`scrollbars=yes,
 						width=${w / systemZoom}, 
 						height=${h / systemZoom}, 
-						top=${height}, 
+						top=${top}, 
 						left=${left}
 						`,
 		);
 	};
 
-	/** Nhận message từ trang handle OneSignal */
+	/** Nháº­n message tá»« trang handle OneSignal */
 	const receiveMessage = (e: any) => {
 		// console.log(`received message: ${e.data} from ${iframeSource}`);
 		if (iframeSource?.includes(e.origin)) {
@@ -64,9 +64,10 @@ const OneSignalBounder = (props: { children: React.ReactNode }) => {
 			// if (iframe) iframe.remove();
 		}
 	};
+	void receiveMessage;
 
 	useEffect(() => {
-		// Nếu đây là trang handle OneSignal
+		// Náº¿u Ä‘Ã¢y lÃ  trang handle OneSignal
 		if (oneSignalRole.valueOf() === currentRole.valueOf()) getUserIdOnesignal();
 		else if (iframeSource) {
 			// window.addEventListener('message', receiveMessage, false);
@@ -97,3 +98,7 @@ const OneSignalBounder = (props: { children: React.ReactNode }) => {
 };
 
 export default OneSignalBounder;
+
+
+
+
