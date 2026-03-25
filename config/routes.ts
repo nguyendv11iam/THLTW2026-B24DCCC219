@@ -31,10 +31,10 @@
 		hideInMenu: true,
 	},
 	{
-		path: '/dat-lich-hen',
-		name: 'AppointmentBooking',
-		component: './AppointmentBooking',
-		icon: 'CalendarOutlined',
+		path: '/van-bang',
+		name: 'VanBang',
+		component: './VanBang',
+		icon: 'FileTextOutlined',
 	},
 	{
 		path: '/todo-list',
