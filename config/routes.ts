@@ -31,12 +31,6 @@
 		hideInMenu: true,
 	},
 	{
-		path: '/van-bang',
-		name: 'VanBang',
-		component: './VanBang',
-		icon: 'FileTextOutlined',
-	},
-	{
 		path: '/todo-list',
 		name: 'TodoList',
 		icon: 'OrderedListOutlined',
@@ -47,6 +41,12 @@
 		name: 'ProductManagement',
 		icon: 'ShopOutlined',
 		component: './ProductManagement',
+	},
+	{
+		path: '/quanliclb',
+		name: 'QuanLiCLB',
+		icon: 'TeamOutlined',
+		component: './QuanLiCLB',
 	},
 
 	// DANH MUC HE THONG
