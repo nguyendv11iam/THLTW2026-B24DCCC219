@@ -43,12 +43,11 @@
 		component: './ProductManagement',
 	},
 	{
-		path: '/quanliclb',
-		name: 'QuanLiCLB',
-		icon: 'TeamOutlined',
-		component: './QuanLiCLB',
+		path: '/ke-hoach-du-lich',
+		name: 'TravelPlan',
+		icon: 'CompassOutlined',
+		component: './KeHoachDuLich',
 	},
-
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
