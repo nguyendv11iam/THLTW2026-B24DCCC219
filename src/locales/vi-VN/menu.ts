@@ -8,5 +8,5 @@
 	'menu.DanhMuc': 'Danh mục',
 	'menu.DanhMuc.ChucVu': 'Chức vụ',
 	'menu.ProductManagement': 'Quản lý đơn hàng và sản phẩm',
-	'menu.TravelPlan': 'Kế hoạch du lịch',
+	'menu.RoomManagement': 'Quản lý phòng học',
 };

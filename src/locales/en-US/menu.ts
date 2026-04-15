@@ -8,5 +8,5 @@
   'menu.DanhMuc': 'Catalog',
   'menu.DanhMuc.ChucVu': 'Position',
   'menu.ProductManagement': 'Orders and Products',
-  'menu.TravelPlan': 'Travel Plan',
+  'menu.RoomManagement': 'Room Management',
 };

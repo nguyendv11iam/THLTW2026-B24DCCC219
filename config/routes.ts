@@ -43,10 +43,10 @@
 		component: './ProductManagement',
 	},
 	{
-		path: '/ke-hoach-du-lich',
-		name: 'TravelPlan',
-		icon: 'CompassOutlined',
-		component: './KeHoachDuLich',
+		path: '/quan-ly-phong-hoc',
+		name: 'RoomManagement',
+		icon: 'BankOutlined',
+		component: './QuanLyPhongHoc',
 	},
 	// DANH MUC HE THONG
 	// {
