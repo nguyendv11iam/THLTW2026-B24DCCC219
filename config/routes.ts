@@ -48,6 +48,12 @@
 		icon: 'BankOutlined',
 		component: './QuanLyPhongHoc',
 	},
+	{
+		path: '/blog-ca-nhan',
+		name: 'PersonalBlog',
+		icon: 'ReadOutlined',
+		component: './BlogCaNhan',
+	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',

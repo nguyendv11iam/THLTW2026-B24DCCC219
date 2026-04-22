@@ -9,4 +9,5 @@
   'menu.DanhMuc.ChucVu': 'Position',
   'menu.ProductManagement': 'Orders and Products',
   'menu.RoomManagement': 'Room Management',
+  'menu.PersonalBlog': 'Personal Blog',
 };
