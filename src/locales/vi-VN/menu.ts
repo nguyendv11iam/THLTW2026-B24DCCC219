@@ -9,5 +9,5 @@
 	'menu.DanhMuc.ChucVu': 'Chức vụ',
 	'menu.ProductManagement': 'Quản lý đơn hàng và sản phẩm',
 	'menu.RoomManagement': 'Quản lý phòng học',
-	'menu.PersonalBlog': 'Blog cá nhân',
+	'menu.FitnessHealth': 'Theo dõi sức khỏe',
 };

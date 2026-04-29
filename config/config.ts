@@ -37,9 +37,9 @@ export default defineConfig({
 		'primary-color': defaultSettings.primaryColor,
 		'border-radius-base': defaultSettings.borderRadiusBase,
 	},
-	// esbuild is father build tools
-	// https://umijs.org/plugins/plugin-esbuild
-	esbuild: {},
+	// esbuild hay lỗi spawn trên một số máy Windows/Node mới
+	// tắt để chạy ổn định hơn với project bài tập
+	// esbuild: {},
 	title: false,
 	ignoreMomentLocale: true,
 	// proxy: proxy[REACT_APP_ENV || 'dev'],

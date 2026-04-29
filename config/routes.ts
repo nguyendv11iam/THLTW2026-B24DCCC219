@@ -49,10 +49,10 @@
 		component: './QuanLyPhongHoc',
 	},
 	{
-		path: '/blog-ca-nhan',
-		name: 'PersonalBlog',
-		icon: 'ReadOutlined',
-		component: './BlogCaNhan',
+		path: '/the-duc-suc-khoe',
+		name: 'FitnessHealth',
+		icon: 'HeartOutlined',
+		component: './TheDucSucKhoe',
 	},
 	// DANH MUC HE THONG
 	// {
@@ -92,6 +92,7 @@
 	},
 	{
 		path: '/',
+		redirect: '/dashboard',
 	},
 	{
 		path: '/403',
