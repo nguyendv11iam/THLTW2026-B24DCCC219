@@ -10,4 +10,5 @@
   'menu.ProductManagement': 'Orders and Products',
   'menu.RoomManagement': 'Room Management',
   'menu.FitnessHealth': 'Fitness Health',
+  'menu.TaskTracker': 'Task Tracker',
 };

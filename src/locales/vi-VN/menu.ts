@@ -10,4 +10,5 @@
 	'menu.ProductManagement': 'Quản lý đơn hàng và sản phẩm',
 	'menu.RoomManagement': 'Quản lý phòng học',
 	'menu.FitnessHealth': 'Theo dõi sức khỏe',
+	'menu.TaskTracker': 'Theo dõi công việc',
 };

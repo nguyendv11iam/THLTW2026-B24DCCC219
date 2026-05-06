@@ -54,6 +54,12 @@
 		icon: 'HeartOutlined',
 		component: './TheDucSucKhoe',
 	},
+	{
+		path: '/theo-doi-cong-viec',
+		name: 'TaskTracker',
+		icon: 'ProjectOutlined',
+		component: './TheoDoiCongViec',
+	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
